@@ -1,0 +1,67 @@
+Here you can find possible **solutions for common MODIStsp problems**. We will add to this page as soon as additional problems are reported.
+
+# Installation Problems
+
+**1. On Linux, installation fails due to some packages missing**
+
+Please Install the following required dependencies: 
+    * Cairo >= 1.0.0, ATK >= 1.10.0, Pango >= 1.10.0, GTK+ >= 2.8.0, GLib >= 2.8.0 (required by package ```RGtk2```)
+    * Curl (required by package ```curl```)
+    * GDAL >= 1.6.3, PROJ.4 >= 4.4.9 (required by package ```rgdal```)
+    
+On **Debian and Ubuntu-based systems**, to install packages open a terminal and type  
+```bash
+   sudo apt-get install r-cran-cairodevice r-cran-rgtk2 libcurl4-openssl-dev libgdal-dev libproj-dev
+```
+
+On **rpm-based systems**, to install packages open a terminal and type  
+```bash
+   sudo yum install libcairo2-devel libatk1.0-devel libpango1.0-devel gtk2-devel glib2-devel libcurl4-devel gdal-devel proj-devel
+```
+
+**2. On Windows, the program hangs at first interactive execution, while attemping to install gWisgets2RGtk2**
+
+ At first interactive execution (i.e., with "gui = TRUE) of `MODIStsp`, an error window will probably appear. **Don’t worry!** This is just signaling that  _libatk-1.0-0.dll_ is missing from your system. This is due to the fact that library “GTK+” is not yet installed on your system and needs to be installed. To do so, press “OK”. A new window dialog window will appear, asking if you want to install “GTK+”. Select “Install GTK+” and then “OK”. Windows will download and install the GTK+ library. When it finishes, the RSession should be restarted and next `MODISts` should go well ! In case 
+RStudio doesn't automatically restart after installimg GTK+, simply kill it form "Task Manager" ad reload RStudio.
+
+**3. MODIStsp hangs at first execution, while looking for "gdal" installation**
+
+At the first execution of `MODIStsp`, `MODIStsp` searches for a valid GDAL installation. Press “ok” and wait for GDAL to be found. If nothing happens for a long time (e.g., several minutes), `MODIStsp` (and in particular the gdalUtils package on which it relies) is not finding a valid GDAL installation in the more common locations. To solve the problem:
+1. Ensure that GDAL is properly installed in your system. See the main MODIStsp gitHub page for simple instructions
+2. (On Windows) If it is installed, verify that GDAL is in your system PATH, and that the _GDAL\_DATA_ environment variable is correctly set (You can find simple instructions [HERE](http://gisforthought.com/setting-up-your-gdal-and-ogr-environmental-variables/)) (If gdal is not correctly installed or the path not set, then opening a windows shell ("cmd") and issuing the "gdalinfo" command will result in an error !)
+
+If nothing works, please report the issue here: https://github.com/lbusett/MODIStsp/issues
+
+# Download Problems
+
+**1. On "http" download, files are not getting downloaded, OR you get "timeout" problems**
+
+1. _If it's wednesday_, NASA http server may be down for maintainence. Try switching to "ftp" download,
+2. Verify that the username and password provided are correct.
+3. In some cases, access to the http server seems to be not allowed (we don't know why - maybe firewalling). Try switching to ftp download.
+
+If nothing works, please report the issue here: https://github.com/lbusett/MODIStsp/issues
+
+# Processing Problems
+
+**1. MODIStsp fails while processing product M*DXXX**
+
+Although we tried to test functionality for all products, some bugs may be still present for specific products. In that case, please report the issue here: https://github.com/lbusett/MODIStsp/issues 
+
+**2. I can't find the processed files**
+
+Output raster files are saved in a subfolder of the main output folder named after the selected product. Within that, a separate subfolder is created for each processed original MODIS layer, Quality Indicator or Spectral Index. Each subfolder contains one image for each processed date, created according to the following naming conventions: 
+
+"ProdCode"\_"Layer"\_"YYYY"\_"DOY"."ext"               _(e.g.,MOD13Q1_NDVI_2000_065.dat)_
+
+**ProdCode** is the code name of the MODIS product from which the image was derived (e.g., MOD13Q1), **Layer** is a short name describing the dataset (e.g., b1_Red, NDII, UI), **YYYY** and **DOY** corresponds to the year and DOY (Day of the Year) of acquisition of the original MODIS image, and ext is the file extension (.tif for GTiff outputs, or .dat for ENVI outputs). 
+
+ENVI and/or GDAL virtual time series files and _RasterStack_ RData objects are instead stored in the "Time\_Series" subfolder.
+
+Naming convention for these files is as follow:
+
+"ProdCode"\_"Layer"\_"StartDOY"\_"StartYear\_"EndDOY"\_"EndYear2\_"suffix".ext" 
+
+_(MOD13Q1\_NDVI\_49\_2000\_17\_2015\_RData.dat)_
+             
+where _suffix_ indicates the type of virtual file (ENVI, GDAL or RData), while _StartDOY_, _StartYear_, _EndDOY_ and _EndYear_ indicate the temporal extent of the time serie created.
