@@ -1,4 +1,5 @@
 Here you can find possible **solutions for common MODIStsp problems**. We will add to this page as soon as additional problems are reported.
+If these solutions doesn't work for you, or you have a different problem, signal it at: https://github.com/lbusett/MODIStsp/issues
 
 # Installation Problems
 
@@ -9,19 +10,22 @@ Please Install the following required dependencies:
     * Curl (required by package ```curl```)
     * GDAL >= 1.6.3, PROJ.4 >= 4.4.9 (required by package ```rgdal```)
     
-On **Debian and Ubuntu-based systems**, to install packages open a terminal and type  
+On **Debian and Ubuntu-based systems**, to install packages open a terminal and type:  
 ```bash
-   sudo apt-get install r-cran-cairodevice r-cran-rgtk2 libcurl4-openssl-dev libgdal-dev libproj-dev
+   sudo apt-get install r-cran-cairodevice r-cran-rgtk2 libcairo2-dev libatk1.0-dev libpango1.0-dev 
+libgtk2.0-dev libglib2.0-dev libcurl4-openssl-dev libgdal-dev libproj-dev
 ```
 
-On **rpm-based systems**, to install packages open a terminal and type  
+On **rpm-based systems**, to install packages open a terminal and type;  
 ```bash
-   sudo yum install libcairo2-devel libatk1.0-devel libpango1.0-devel gtk2-devel glib2-devel libcurl4-devel gdal-devel proj-devel
+   sudo yum install libcairo2-devel libatk1.0-devel libpango1.0-devel gtk2 gtk2-devel 
+glib2-devel libcurl4-devel gdal-devel proj-devel
 ```
+On **others distros**: we didn't test installation on other distros yet - if you experience problems please contact us.
 
 **2. On Windows, the program hangs at first interactive execution, while attemping to install gWisgets2RGtk2**
 
- At first interactive execution (i.e., with "gui = TRUE) of `MODIStsp`, an error window will probably appear. **Don’t worry!** This is just signaling that  _libatk-1.0-0.dll_ is missing from your system. This is due to the fact that library “GTK+” is not yet installed on your system and needs to be installed. To do so, press “OK”. A new window dialog window will appear, asking if you want to install “GTK+”. Select “Install GTK+” and then “OK”. Windows will download and install the GTK+ library. When it finishes, the RSession should be restarted and next `MODISts` should go well ! In case 
+ At first interactive execution (i.e., with "gui = TRUE) of `MODIStsp`, an error window will probably appear. **Don’t worry!** This is just signaling that  _libatk-1.0-0.dll_ is missing from your system. This is due to the fact that library "GTK+"" is not yet installed on your system and needs to be installed. To do so, press "OK". A new window dialog window will appear, asking if you want to install "GTK+". Select "Install GTK+"" and then "OK". Windows will download and install the GTK+ library. When it finishes, the RSession should be restarted and next `MODISts` should go well ! In case 
 RStudio doesn't automatically restart after installimg GTK+, simply kill it form "Task Manager" ad reload RStudio.
 
 **3. MODIStsp hangs at first execution, while looking for "gdal" installation**
@@ -32,13 +36,37 @@ At the first execution of `MODIStsp`, `MODIStsp` searches for a valid GDAL insta
 
 If nothing works, please report the issue here: https://github.com/lbusett/MODIStsp/issues
 
+**4. Installing from github fails due to missing dependencies**
+
+There are currently some problems in installing MODIStsp **via install_github** on R >= 3.3.1 due to not correct installation of dependencies (related to a bug in CRAN version of `install_github`). Installing the development version of `devtools` should solve the issue. To do so, on a **clean** R/RStudio session do:
+
+```{r, eval=FALSE, message=FALSE, warning=FALSE, include=TRUE}
+  install.packages(c("devtools"))
+  devtools::install_github("hadley/devtools")
+  library(devtools)
+```
+
+, then continue with standard `MODIStsp` installation. 
+
+If it still doesn't work, manually installing all the dependencies should solve the issue. To do so, please try doing: 
+  
+  ```
+  install.packages(c("bitops", "data.table", "gdalUtils", "gWidgets", "hash", "plyr", "raster", "RCurl",
+  "rgdal", "rgeos", "xts", "XML", "xml2", "sp", "stringr", "httr", "RJSONIO","chron","iterators"))
+  ```
+
+ , then continue with standard `MODIStsp` installation.
+ 
+If you still don't succedd, please contact us ! 
+
+
 # Download Problems
 
 **1. On "http" download, files are not getting downloaded, OR you get "timeout" problems**
 
-1. _If it's wednesday_, NASA http server may be down for maintainence. Try switching to "ftp" download,
-2. Verify that the username and password provided are correct.
-3. In some cases, access to the http server seems to be not allowed (we don't know why - maybe firewalling). Try switching to ftp download.
+1. _Is it wednesday ???_ If so, NASA http server may be down for maintainence. **Try switching to "ftp" download**;
+2. Verify that the **username and password** you provided are correct (Those can be obtained by **registering an account** at: https://urs.earthdata.nasa.gov/profile.);
+3. In some cases, access to the http server seems to be not allowed (we don't know why - maybe firewalling). **Try switching to ftp download**.
 
 If nothing works, please report the issue here: https://github.com/lbusett/MODIStsp/issues
 
