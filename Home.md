@@ -65,7 +65,7 @@ If nothing works, please report the issue here: https://github.com/lbusett/MODIS
 
 #### - Installing from github fails due to missing dependencies
 
-There are currently some problems in installing MODIStsp **via install_github** on R >= 3.3.1 due to not correct installation of dependencies (related to a bug in CRAN version of `install_github`). Installing the development version of `devtools` should solve the issue. To do so, on a **clean** R/RStudio session do:
+There are currently some problems in installing `MODIStsp` **via `install_github`** on R >= 3.3.1 due to not correct installation of dependencies (related to a bug in CRAN version of `install_github`). Installing the development version of `devtools` should solve the issue. To do so, on a **clean** R/RStudio session do:
 
 ```{r, eval=FALSE, message=FALSE, warning=FALSE, include=TRUE}
   install.packages(c("devtools"))
@@ -75,11 +75,11 @@ There are currently some problems in installing MODIStsp **via install_github** 
 
 , then continue with standard `MODIStsp` installation. 
 
-If you have problems in installing the "devel" version of detools, manually installing all the dependencies should also solve the issue. To do so, please try doing: 
+If you have problems in installing the "devel" version of `devtools`, manually installing all the dependencies should also solve the issue. To do so, please try doing: 
   
   ```
   install.packages(c("bitops", "data.table", "gdalUtils", "gWidgets", "hash", "plyr", "raster", "RCurl",
-  "rgdal", "rgeos", "xts", "XML", "xml2", "sp", "stringr", "httr", "RJSONIO","chron","iterators", "digest"))
+  "rgdal", "rgeos", "xts", "XML", "xml2", "sp", "stringr", "httr", "RJSONIO","chron","iterators", "digest","pacman"))
   ```
 
  , then continue with standard `MODIStsp` installation.
