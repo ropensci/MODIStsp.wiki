@@ -1,18 +1,18 @@
 #MODIStsp - Frequently Asked Questions
 
-Here you can find possible **solutions for common MODIStsp problems**. We will add to this page as soon as additional problems are reported. If these solutions doesn't work for you, or you have a different problem, signal it at: https://github.com/lbusett/MODIStsp/issues
+Here you can find possible **solutions for common `MODIStsp` problems**. We will add to this page as soon as additional problems are reported. If these solutions doesn't work for you, or you have a different problem, signal it at: https://github.com/lbusett/MODIStsp/issues
 
 -   [Installation Problems](#Installation Problems)
     -   [On Linux, installation fails due to some packages missing](#Missing-packages)
-    -   [On Windows, the program hangs at first interactive execution, while attemping to install gWisgets2RGtk2](#gWidgets-error)
-    -   [MODIStsp hangs at first execution, while looking for `gdal` installation](#gdal-error)
-    -   [   Installing from github fails due to missing dependencies](#github-error)
+    -   [On Windows, the program hangs at first interactive execution, while attemping to install `gWisgets2RGtk2`](#gWidgets-error)
+    -   [`MODIStsp` hangs at first execution, while looking for `gdal` installation](#gdal-error)
+    -   [Installing from github fails due to missing dependencies](#github-error)
 
 -   [Data download Problems](#download-errors)
     -   [On 'http' download, files are not getting downloaded, OR you get 'timeout' problems](#timeout-error)
 
 -   [Processing Problems](#processing-errors)
-    -   [MODIStsp fails while processing product **MxDyyy**](#product-error)
+    -   [`MODIStsp` fails while processing product **MxDyyy**](#product-error)
     -   [I can't find the processed files](#whereare-error)
 
 - [Other Problems](#other-errors)
@@ -45,19 +45,19 @@ On **others distros**: we didn't test installation on other distros yet - if you
 
 <a name="gWidgets-error"></a>
 
-#### - On Windows, the program hangs at first interactive execution, while attemping to install gWisgets2RGtk2
+#### - On Windows, the program hangs at first interactive execution, while attemping to install `gWisgets2RGtk2`
 
- At first interactive execution (i.e., with "gui = TRUE) of `MODIStsp`, an error window will probably appear. **Don't worry!** This is just signaling that  _libatk-1.0-0.dll_ is missing from your system. This is due to the fact that library "GTK+"" is not yet installed on your system and needs to be installed. To do so, press "OK". A new window dialog window will appear, asking if you want to install "GTK+". Select *"Install GTK+"* and then *"OK"*. Windows will download and install the GTK+ library. When it finishes, the RSession should be restarted and next `MODISts` should go well ! In case 
-RStudio doesn't automatically restart after installimg GTK+, simply kill it form "Task Manager" ad reload RStudio.
+ At first interactive execution (i.e., with "gui = TRUE) of `MODIStsp`, an error window will probably appear. **Don't worry!** This is just signaling that  _libatk-1.0-0.dll_ is missing from your system. This is due to the fact that library "GTK+"" is not yet installed on your system and needs to be installed. To do so, press "OK". A new window dialog window will appear, asking if you want to install "GTK+". Select *"Install GTK+"* and then *"OK"*. Windows will download and install the GTK+ library. When it finishes, the RSession should be restarted and next `MODIStsp` should go well ! In case 
+RStudio doesn't automatically restart after installing GTK+, simply kill it form "Task Manager" and reload RStudio.
 
 <a name="gdal-error"></a>
 
 #### - MODIStsp hangs at first execution, while looking for `gdal` installation
 
-At the first execution `MODIStsp` searches for a valid GDAL installation. If nothing happens for a long time (e.g., several minutes), `MODIStsp` (and in particular the gdalUtils package on which it relies) is not finding a valid GDAL installation in the more common locations. To solve the problem:
+At the first execution `MODIStsp` searches for a valid `GDAL` installation. If nothing happens for a long time (e.g., several minutes), `MODIStsp` (and in particular the `gdalUtils` package on which it relies) is not finding a valid `GDAL` installation in the more common locations. To solve the problem:
 
-1. Ensure that GDAL is properly installed in your system. See the main MODIStsp gitHub page for simple instructions
-2. (On Windows) If it is installed, verify that GDAL is in your system PATH, and that the _GDAL\_DATA_ environment variable is correctly set (You can find simple instructions [HERE](http://gisforthought.com/setting-up-your-gdal-and-ogr-environmental-variables/)) (If gdal is not correctly installed or the path not set, then opening a windows shell ("cmd") and issuing the "gdalinfo" command will result in an error !)
+1. Ensure that `GDAL` is properly installed in your system. See the main `MODIStsp` gitHub page for simple instructions
+2. (On Windows) If it is installed, verify that `GDAL` is in your system PATH, and that the _GDAL\_DATA_ environment variable is correctly set (You can find simple instructions [HERE](http://gisforthought.com/setting-up-your-gdal-and-ogr-environmental-variables/)) (If gdal is not correctly installed or the path not set, then opening a windows shell ("cmd") and issuing the "gdalinfo" command will result in an error !)
 
 If nothing works, please report the issue here: https://github.com/lbusett/MODIStsp/issues
 
