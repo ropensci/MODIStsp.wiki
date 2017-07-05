@@ -94,10 +94,11 @@ If you still don't succedd, please contact us !
 
 #### - On 'http' download, files are not getting downloaded, OR you get 'timeout' problems
 
-1. _Is it wednesday ???_ If so, NASA http server may be down for maintainence. **Try switching to "ftp" download**;
+1. Visit your [earthdata "profile" page](https://urs.earthdata.nasa.gov/profile), click on "My Applications" and *ensure that "LP DAAC Data Pool" is authorized*. If not, click on "Approve More Applications", search for it in the list and approve it.
 2. Verify that the **username and password** you provided are correct (Those can be obtained by **registering an account** at: https://urs.earthdata.nasa.gov/profile.);
+3. _Is it wednesday ???_ If so, NASA http server may be down for maintainence. **Try switching to "ftp" download**;
 3. In some cases, access to the http server seems to be not allowed (we don't know why - maybe firewalling). **Try switching to ftp download**.
-4. If you're connecting to the internet **via a proxy**, download will fail. To solve the problem, identify the IP address and port of you proxy, and before running MODIStsp, run the following instructions: 
+4. If you're connecting to the internet **via a proxy**, download will fail (also on ftp). To solve the problem, identify the IP address and port of you proxy, and before running MODIStsp, run the following instructions: 
 
 ```
     library(httr)
