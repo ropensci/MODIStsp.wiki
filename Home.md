@@ -14,6 +14,7 @@ Here you can find possible **solutions for common `MODIStsp` problems**. We will
 -   [Processing Problems](#processing-errors)
     -   [`MODIStsp` fails while processing product **MxDyyy**](#product-error)
     -   [I can't find the processed files](#whereare-error)
+    -   [Working with already downloaded hdf files](#old-pdfs)
 
 - [Other Problems](#other-errors)
 
@@ -138,6 +139,27 @@ Naming convention for these files is as follow:
 _(MOD13Q1\_NDVI\_49\_2000\_17\_2015\_RData.dat)_
              
 where _suffix_ indicates the type of virtual file (ENVI, GDAL or RData), while _StartDOY_, _StartYear_, _EndDOY_ and _EndYear_ indicate the temporal extent of the time serie created.
+
+<a name="old-pdfs"></a>
+# Working with already downloaded hdf files
+If you wish to use `MODIStsp` to process MODIS hdf images that you already downloaded from NASA servers, you should proceed like this: 
+
+1. Place all the hdf files in a folder of your choice (e.g., "D:\myfolder\mydir\hdf_modis"). All the images must reside in the root of that folder (i.e., no subfolders)
+
+2. Open MODIStsp GUI and set the processing parameters for your analysis as you would do if you had still to download the data. In particular, be sure to:
+
+- select the product _**corresponding to your hdf images**_ on the top of the GUI (e.g., MOD13Q1 v006), and set the processing layers you wish to analyze; 
+- set the _**processing period**_ to that of your available images; 
+- Set the _**spatial extent**_ to that of your available images. A minimum requirement is to set the Horizontal and Vertical "Required MODIS tiles" so to correspond to your imagery. If you also specify a bounding box for the output, that will be considered while creating the outputs. 
+3. Set the "download method" to either: 
+
+   - _**http/ftp**_: if you want `MODIStsp` to check if all the images for the selected product and time period are already available on your PC. `MODIStsp` will  take care of downloading any missing image (i.e., if you forgot to download something, or the processing period you provided is larger than that "covered" by the images you already have). 
+
+   - _**offline**_: if you just want to process the images that you have. In that case, `MODIStsp` will not even connect to NASA servers, and just process all images that it finds in your "hdf folder" **_and which satisfy the processing parameters you specified_** (to be clear: if you have a folder with MOD13Q1 images, but the GUI is set as to process MOD09A1 data, nothing will happen. Analogously, if you have imagery from 2003 to 2009, but you set the processing period from 2010 to 2015 nothing will happen)
+ 
+3. Set the "Output Folder for Original HDF files download" to the folder containing the hdf images, and the "Main Output Folder for Time Series storage to the folder where you want to store the results of the processing. 
+4. Start the processing. 
+
 
 <a name="other-errors"></a>
 
